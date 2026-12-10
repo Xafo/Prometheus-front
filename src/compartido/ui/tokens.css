@@ -1,0 +1,70 @@
+/* Identidad Ficohsa según el Manual de Identidad (feb 2024). Ver docs/GUIA-DESARROLLO.md §9 y D-22. */
+:root {
+  /* Paleta oficial — Manual de Identidad Ficohsa (feb 2024). Ver D-22 y GUIA-DESARROLLO §9. */
+  --azul: #0058cb;          /* Pantone 285 C: botones, enlaces, acentos */
+  --azul-hover: #004aab;
+  --azul-oscuro: #001945;   /* Pantone 288 C: títulos, textos y menú lateral */
+  --aqua: #24b8ef;          /* Pantone 311 C: solo en degradados y foco */
+  --morado: #351782;        /* Pantone 2104 C: solo en degradados */
+  --celeste-100: #85baff;
+  --celeste-200: #c2e8ff;
+  --celeste-300: #d9e9ff;
+  --celeste-400: #e2f3ff;
+  --lila-100: #e7deff;
+  --gris-100: #e3e5e8;
+  --gris-200: #f2f2f3;
+  --gris-300: #fcfcfc;
+  /* Degradado de marca, siempre de izquierda a derecha: barra superior, login, encabezados destacados. */
+  --degradado-marca: linear-gradient(90deg, #24b8ef 0%, #0058cb 65%, #351782 100%);
+  /* Degradado para fondo de texto (más legible): encabezados de recibo/tarjeta destacada. */
+  --degradado-texto: linear-gradient(90deg, #0058cb 0%, #351782 100%);
+
+  /* Nombres históricos: se conservan y apuntan a la paleta oficial. */
+  --azul-ficohsa: var(--azul);
+  --azul-ficohsa-oscuro: var(--azul-oscuro);
+  --azul-ficohsa-claro: var(--celeste-400);
+  --azul-acento: var(--aqua);
+
+  --texto: var(--azul-oscuro);
+  --texto-suave: #51586b;
+  --borde: #dde6f3;
+  --borde-fuerte: #b9c7dc;
+  --fondo: #f3f8ff;
+  --superficie: #ffffff;
+  --superficie-suave: #f7faff;
+
+  --exito: #1c7c3c;
+  --exito-fondo: #e2f4e8;
+  --error: #c62828;
+  --error-fondo: #fdecec;
+  --advertencia: #8a5a00;
+  --advertencia-fondo: #fff4dc;
+  --info: var(--azul);
+  --info-fondo: var(--celeste-400);
+
+  --radio: 16px;
+  --radio-sm: 10px;
+  --sombra-1: 0 1px 2px rgba(0, 25, 69, 0.05), 0 2px 8px rgba(0, 88, 203, 0.06);
+  --sombra-2: 0 12px 28px rgba(0, 25, 69, 0.14);
+  --sombra-azul: 0 8px 20px rgba(0, 88, 203, 0.22);
+  --enfoque: 0 0 0 3px rgba(36, 184, 239, 0.45);
+
+  font-family: 'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--fondo); }
+h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; color: var(--azul-ficohsa-oscuro); }
+h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 8px; color: var(--azul-ficohsa-oscuro); }
+p { margin: 0 0 8px; }
+a { color: var(--azul-ficohsa); }
+.texto-suave { color: var(--texto-suave); font-size: 0.9rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: none; box-shadow: var(--enfoque); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

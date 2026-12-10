@@ -1,0 +1,10 @@
+.emisor .emisor-campos {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.emisor .emisor-activar {
+  margin-block: 1rem;
+}

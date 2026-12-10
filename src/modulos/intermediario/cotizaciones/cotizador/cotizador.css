@@ -1,0 +1,136 @@
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+.opcion { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 10px 18px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio); background: var(--superficie); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.opcion:hover { border-color: var(--azul-ficohsa); background: var(--azul-ficohsa-claro); }
+.opcion.elegida { border-color: var(--azul-ficohsa); background: var(--azul-ficohsa-claro); box-shadow: inset 0 0 0 1px var(--azul-ficohsa); }
+.opcion .sub { font-weight: 400; font-size: .8rem; }
+.sub { display: block; }
+.texto-suave { color: var(--texto-suave); }
+.lista-planes, .lista-simple { list-style: none; margin: 0 0 16px; padding: 0; border: 1px solid var(--borde); border-radius: var(--radio-sm); }
+.lista-planes li, .lista-simple li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--borde); }
+.lista-planes li:last-child, .lista-simple li:last-child { border-bottom: 0; }
+.lista-simple .total-fila { background: var(--superficie-suave); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; margin-bottom: 8px; }
+.rejilla .ancho { grid-column: 1 / -1; }
+.fila-busqueda { display: flex; gap: 12px; align-items: flex-start; }
+.fila-busqueda .campo { flex: 1; max-width: 420px; }
+.fila-busqueda .boton-buscar { margin-top: 28px; }
+.valor-fijo { min-height: 42px; display: flex; align-items: center; padding: 0 12px; background: var(--superficie-suave); border: 1px solid var(--borde); border-radius: var(--radio-sm); }
+.acciones-paso { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+.certificados, .pestanas { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--borde); margin-bottom: 16px; align-items: center; }
+.pestana { border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 8px 14px; font: inherit; cursor: pointer; color: var(--texto-suave); }
+.pestana:hover:not(:disabled) { color: var(--azul-ficohsa); }
+.pestana:disabled { opacity: .5; cursor: not-allowed; }
+.pestana.activa { border-bottom-color: var(--azul-ficohsa); color: var(--azul-ficohsa-oscuro); font-weight: 600; }
+.panel-riesgo h4, section h3 { margin: 20px 0 8px; font-size: 1rem; }
+.resumen-prima { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 20px 0; }
+.resumen-prima div { padding: 12px 14px; background: var(--superficie-suave); border: 1px solid var(--borde); border-radius: var(--radio-sm); }
+.resumen-prima dt { font-size: .8rem; color: var(--texto-suave); }
+.resumen-prima dd { margin: 0; font-weight: 600; }
+.resumen-prima .total { background: var(--degradado-texto); border-color: transparent; color: #fff; box-shadow: var(--sombra-azul); }
+.resumen-prima .total dt, .resumen-prima .total .por-pago { color: rgba(255, 255, 255, .85); }
+.resumen-prima .total dd { font-size: 1.2rem; color: #fff; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 640px) { .fila-busqueda { flex-direction: column; } .fila-busqueda .boton-buscar { margin-top: 0; } }
+.buscar-plan input { width: 100%; max-width: 360px; min-height: 40px; border: 1px solid var(--borde-fuerte); border-radius: var(--radio-sm); padding: 0 12px; font: inherit; background: var(--superficie); color: inherit; }
+
+.tabla-simple-envoltura { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra-1); overflow-x: auto; }
+.tabla-simple { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabla-simple th { position: sticky; top: 0; background: var(--superficie-suave); text-align: left; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); padding: 10px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.tabla-simple td { padding: 12px 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.tabla-simple tbody tr:last-child td { border-bottom: 0; }
+.tabla-simple tbody tr:hover { background: var(--celeste-400); }
+.tabla-simple .num { text-align: right; white-space: nowrap; }
+
+/* ---- Pulido UX (v2) ---- */
+.cot-encabezado { margin-bottom: 14px; display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.cot-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.cot-encabezado h1 { font-size: 1.5rem; margin: 0; }
+.cot-encabezado p { margin: 2px 0 0; }
+.contexto { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 14px; padding: 10px 16px; background: var(--azul-ficohsa-claro); border: 1px solid var(--celeste-200); border-radius: var(--radio); }
+.contexto dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
+.contexto dd { margin: 0; font-weight: 600; }
+.contexto-prima { color: var(--azul-ficohsa-oscuro); }
+.cot-tarjeta { padding: 28px; }
+.cot-tarjeta h2 { font-size: 1.1rem; margin: 0 0 12px; color: var(--azul-ficohsa-oscuro); }
+.subtitulo { margin: 4px 0 8px; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); font-weight: 700; }
+.acciones-paso { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--borde); }
+.acciones-paso .empuja { margin-left: auto; min-width: 160px; }
+.acciones-centro { border-top: 0; justify-content: center; margin-top: 12px; padding-top: 0; }
+.opcion { min-width: 150px; }
+.opcion:disabled { opacity: .6; cursor: progress; }
+.tarjetas-plan { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.tarjeta-plan { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; height: 100%; padding: 16px 18px; text-align: left; font: inherit; color: inherit; background: var(--superficie); border: 1px solid var(--borde-fuerte); border-radius: var(--radio); cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.tarjeta-plan:hover:not(:disabled) { border-color: var(--azul-ficohsa); box-shadow: var(--sombra-2); transform: translateY(-1px); }
+.tarjeta-plan:disabled { opacity: .6; cursor: progress; }
+.plan-codigo { align-self: flex-start; padding: 1px 8px; border-radius: 999px; background: var(--azul-ficohsa-claro); color: var(--azul-ficohsa); font-size: .72rem; font-weight: 700; }
+.plan-accion { margin-top: 8px; color: var(--azul-ficohsa); font-weight: 600; font-size: .9rem; }
+.resumen-prima .por-pago { font-size: .85rem; font-weight: 400; color: var(--texto-suave); margin-top: 2px; }
+.exito-hero { text-align: center; padding: 8px 0 4px; }
+.exito-icono { display: inline-flex; width: 56px; height: 56px; align-items: center; justify-content: center; border-radius: 50%; background: var(--exito); color: #fff; font-size: 1.8rem; margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .cot-tarjeta { padding: 18px 16px; }
+  .acciones-paso:not(.acciones-centro) { position: sticky; bottom: 0; background: var(--superficie); margin: 24px -16px -18px; padding: 12px 16px; box-shadow: 0 -4px 12px rgba(16, 24, 40, .08); }
+  .acciones-paso .empuja { flex: 1; }
+  .acciones-centro .boton { flex: 1 1 100%; }
+}
+.nota-campos { margin: 0 0 12px; font-size: .88rem; }
+.resumen-prima .total { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 16px 20px; }
+.resumen-prima .total dt { flex: 1 1 100%; }
+.resumen-prima .total dd { font-size: 1.7rem; font-weight: 700; }
+.resumen-prima .total dd.por-pago { font-size: .95rem; font-weight: 500; color: rgba(255, 255, 255, .88); }
+
+.etiqueta-grupo { font-weight: 600; font-size: .9rem; }
+.opciones-compactas { margin: 0; }
+.opciones-compactas .opcion { min-width: 120px; min-height: 42px; flex-direction: row; align-items: center; justify-content: center; }
+.cuota-aprox { font-weight: 600; font-size: .82rem; color: var(--azul-ficohsa); margin-top: 2px; }
+.en-curso { margin-bottom: 20px; padding: 12px 16px; background: var(--superficie-suave); border: 1px solid var(--borde); border-radius: var(--radio); }
+.en-curso ul { list-style: none; margin: 0; padding: 0; }
+.en-curso li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--borde); }
+.en-curso li:last-child { border-bottom: 0; }
+.avance-form { margin: 0 0 14px; font-size: .85rem; color: var(--texto-suave); }
+
+/* Formas de pago: cifra exacta vs. estimada (D-19) */
+.forma-pago .cuota-aprox { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cuota-aprox.estimada { color: var(--texto-suave); font-weight: 500; }
+.etiqueta-cifra { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 999px; background: var(--exito-fondo); color: var(--exito); }
+.estimada .etiqueta-cifra { background: var(--gris-200); color: var(--texto-suave); }
+.forma-pago[aria-busy] { border-color: var(--azul-ficohsa); }
+.contexto-cuotas { font-size: .8rem; color: var(--texto-suave); margin: 0; }
+
+/* Áreas: tarjetas con ícono sobre el degradado de marca (D-22). */
+.areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 8px 0 20px; }
+.area { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 76px; text-align: left; font: inherit; color: inherit;
+  background: var(--superficie); border: 1px solid var(--borde-fuerte); border-radius: var(--radio); cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .15s, background-color .15s; }
+.area:hover { border-color: var(--azul); box-shadow: var(--sombra-azul); transform: translateY(-1px); }
+.area-icono { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--azul);
+  background: var(--celeste-300); transition: background .2s, color .2s; }
+.area:hover .area-icono, .area.elegida .area-icono { background: var(--degradado-marca); color: #fff; }
+.area-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.area-texto strong { font-size: 1.02rem; color: var(--azul-oscuro); }
+.area-detalle { font-size: .8rem; color: var(--texto-suave); }
+.area.elegida { border-color: var(--azul); background: var(--superficie-suave); box-shadow: inset 0 0 0 1px var(--azul), var(--sombra-azul); }
+.area-marca { position: absolute; top: 10px; right: 12px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: .7rem; font-weight: 700; color: #fff; background: var(--azul); opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+.area.elegida .area-marca { opacity: 1; transform: scale(1); }
+.area:focus-visible { box-shadow: var(--enfoque), var(--sombra-azul); }
+
+/* Detalles sutiles en los planes: franja de marca y flecha que avanza al pasar el mouse. */
+.tarjeta-plan { overflow: hidden; }
+.tarjeta-plan::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--degradado-marca); opacity: 0; transition: opacity .15s; }
+.tarjeta-plan:hover:not(:disabled)::before { opacity: 1; }
+.tarjeta-plan .plan-accion { transition: transform .15s; }
+.tarjeta-plan:hover:not(:disabled) .plan-accion { transform: translateX(3px); }
+.buscar-plan input:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px var(--celeste-300); }
+
+@media (prefers-reduced-motion: reduce) {
+  .area, .area-marca, .tarjeta-plan .plan-accion { transition: none; }
+  .area:hover { transform: none; }
+}
+
+/* Formas de pago: todas las tarjetas del mismo ancho y alto (QA: los tamaños distintos se veían extraños). */
+.opciones.formas-pago { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); align-items: stretch; }
+.opciones.formas-pago .opcion { min-width: 0; width: 100%; height: 100%; }
+.opciones.formas-pago .cuota-aprox { margin-top: auto; padding-top: 4px; }
+.tabla-simple tfoot th, .tabla-simple tfoot td { font-weight: 700; border-top: 2px solid var(--borde); background: transparent; }
+.tabla-simple tfoot th { text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; text-align: left; }

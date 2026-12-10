@@ -1,0 +1,84 @@
+/* Cotizador Público (D-23). Autocontenido: no depende de los estilos del cotizador normal. */
+.cp-encabezado { margin-bottom: 14px; }
+.cp-encabezado h1 { margin: 0; }
+.cotizador-publico h2 { font-size: 1.15rem; margin-bottom: 4px; }
+.cotizador-publico section > .texto-suave { margin-bottom: 16px; }
+.rejilla-cp { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; margin-top: 12px; }
+.cotizador-publico .acciones-paso { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+.cotizador-publico .acciones-paso .empuja { margin-left: auto; min-width: 160px; }
+.nota-cp { margin: 20px 0 0; font-size: .8rem; }
+
+/* Planes */
+.planes-cp { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.plan-cp { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 18px; border-radius: var(--radio);
+  border: 1px solid var(--borde); background: var(--superficie-suave); font: inherit; color: inherit; cursor: pointer; transition: box-shadow .15s, transform .15s, border-color .15s; }
+.plan-cp strong { font-size: 1.1rem; color: var(--azul-oscuro); }
+.plan-cp:hover:not(:disabled) { border-color: var(--celeste-100); box-shadow: var(--sombra-azul); transform: translateY(-2px); }
+.plan-cp:focus-visible { outline: none; box-shadow: var(--enfoque); }
+.plan-cp-accion { margin-top: auto; padding-top: 6px; color: var(--azul); font-weight: 600; font-size: .9rem; }
+
+/* Recibo */
+.recibo-cp { border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; background: var(--superficie); margin-top: 8px; }
+.recibo-cp-encabezado { background: var(--degradado-texto); color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.recibo-cp-encabezado h2 { color: #fff; margin: 6px 0 2px; font-size: 1.35rem; }
+.recibo-cp-encabezado p { margin: 0; color: rgba(255, 255, 255, .85); font-size: .9rem; }
+.recibo-cp-ceja { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: rgba(255, 255, 255, .18); padding: 3px 10px; border-radius: 4px; }
+.recibo-cp-total { text-align: right; }
+.recibo-cp-total span { display: block; font-size: .8rem; color: rgba(255, 255, 255, .85); }
+.recibo-cp-total strong { font-size: 1.8rem; line-height: 1.1; }
+.recibo-cp-cuerpo { padding: 20px 24px; }
+.recibo-cp-tabla { width: 100%; border-collapse: collapse; }
+.recibo-cp-tabla td { padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.recibo-cp-tabla .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recibo-cp-fila-total td { border-bottom: 0; font-weight: 700; font-size: 1.05rem; color: var(--azul-oscuro); background: var(--celeste-400); padding: 12px 10px; }
+.recibo-cp-datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 16px; margin: 20px 0 0; }
+.recibo-cp-datos dt { font-size: .75rem; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .04em; }
+.recibo-cp-datos dd { margin: 0; font-weight: 600; }
+.recibo-cp-contacto { margin: 14px 0 0; }
+.recibo-cp-leyenda { margin: 18px 0 0; padding: 10px 12px; background: var(--celeste-400); border-radius: var(--radio-sm); font-size: .82rem; color: var(--azul-oscuro); }
+.recibo-cp-version { margin: 6px 0 0; font-size: .75rem; }
+
+/* Comparativo */
+.comparativo-cp { margin-top: 20px; }
+.comparativo-cp h3 { font-size: 1rem; margin: 0 0 10px; }
+.comparativo-cp-lista { display: flex; gap: 12px; flex-wrap: wrap; }
+.comparativo-cp-opcion { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 200px; padding: 14px 18px; border-radius: var(--radio);
+  border: 1px solid var(--borde-fuerte); background: var(--superficie); font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.comparativo-cp-opcion strong { font-size: 1.15rem; color: var(--azul-oscuro); }
+.comparativo-cp-opcion:hover { border-color: var(--azul); background: var(--celeste-400); }
+.comparativo-cp-opcion.elegida { border-color: var(--azul); background: var(--celeste-400); box-shadow: inset 0 0 0 1px var(--azul); }
+.comparativo-cp-nombre { font-weight: 600; }
+
+/* Página pública */
+.publico { min-height: 100%; display: flex; flex-direction: column; background:
+  radial-gradient(circle at 100% 0, rgba(36, 184, 239, .12) 0 22%, transparent 22.2%), var(--fondo); }
+.publico-barra { position: static; }
+.publico-entrar { margin-left: auto; color: #fff; font-weight: 600; font-size: .9rem; text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5); }
+.publico-entrar:hover { background: rgba(255, 255, 255, .12); }
+.publico-entrar:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, .5); }
+.publico-principal { flex: 1; width: min(960px, 100%); margin: 0 auto; padding: 28px 16px 40px; }
+.publico-encabezado { margin-bottom: 18px; }
+.publico-encabezado h1 { font-size: 1.9rem; margin: 0; }
+.publico-encabezado p { color: var(--texto-suave); margin: 4px 0 0; }
+.publico-pie { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; font-size: .75rem; color: var(--texto-suave); }
+.publico-pie img { height: 26px; width: auto; }
+
+@media (max-width: 640px) {
+  .publico-barra .barra-producto { display: none; }
+  .publico-entrar { font-size: .8rem; padding: 6px 10px; }
+  .publico-encabezado h1 { font-size: 1.5rem; }
+  .cotizador-publico .acciones-paso .empuja { flex: 1; }
+  .recibo-cp-encabezado, .recibo-cp-cuerpo { padding: 16px; }
+  .recibo-cp-total { text-align: left; }
+}
+
+/* «Descargar PDF» = imprimir solo el recibo (Guardar como PDF). Nada se genera en el servidor (D-23). */
+@media print {
+  body * { visibility: hidden !important; }
+  .recibo-imprimir, .recibo-imprimir * { visibility: visible !important; }
+  .recibo-imprimir { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  .recibo-cp { border: 0; }
+  .no-imprimir { display: none !important; }
+  @page { margin: 14mm; }
+}

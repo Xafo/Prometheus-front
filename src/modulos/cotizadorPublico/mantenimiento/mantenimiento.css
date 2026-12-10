@@ -1,0 +1,69 @@
+/* Mantenimiento Cotizador Público (D-23). Usa los tokens de la paleta Ficohsa (D-22). */
+.mcp { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.mcp > *, .mcp-tarifas > *, .mcp-campos > *, .mcp-datos > *, .mcp-borrador > * { min-width: 0; }
+.mcp h2 { font-size: 1.15rem; margin: 0 0 6px; }
+.mcp h3 { font-size: 1rem; margin: 0 0 6px; }
+.mcp-cabecera { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; }
+.mcp-cabecera .campo { min-width: min(100%, 340px); margin: 0; }
+.mcp-estado { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 6px; }
+.mcp-titulo-seccion { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mcp-tarifas, .mcp-campos, .mcp-datos { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+.mcp-acciones-fila { white-space: nowrap; text-align: right; }
+.mcp-resumen { margin: 12px 0 0; padding: 12px 12px 12px 32px; background: var(--superficie-suave); border: 1px solid var(--borde); border-radius: var(--radio-sm); display: grid; gap: 6px; }
+.mcp-borrador { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.mcp-agregar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mcp-simulador { display: grid; gap: 10px; background: var(--superficie-suave); }
+.mcp-simulacion { margin: 0; }
+.mcp-fila { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 12px; }
+.mcp-fila .campo { flex: 1 1 260px; margin: 0; }
+.mcp-nuevo { display: grid; gap: 10px; background: var(--superficie-suave); }
+.mcp-codigo { font-size: .78rem; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.mcp-orden { white-space: nowrap; }
+.mcp-orden .boton, .paso-mcp-acciones .boton { padding: 4px 10px; min-height: 0; }
+.mcp-check { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+.mcp input[type='checkbox'], .modal input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--azul); }
+
+/* Un paso de la tarifa: tarjeta con número, tipo y la frase editable. */
+.paso-mcp { border: 1px solid var(--borde); border-left: 4px solid var(--azul); border-radius: var(--radio-sm); padding: 14px 16px; background: var(--superficie); display: grid; gap: 10px; }
+.paso-mcp.con-error { border-color: var(--error, #c62828); border-left-color: var(--error, #c62828); }
+.paso-mcp-encabezado { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.paso-mcp-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--degradado-texto); color: #fff; font-weight: 700; font-size: .85rem; }
+.paso-mcp-titulo { flex: 1 1 220px; font: inherit; font-weight: 600; padding: 6px 10px; border: 1px solid transparent; border-radius: var(--radio-sm); background: transparent; color: var(--texto); }
+.paso-mcp-titulo:hover, .paso-mcp-titulo:focus { border-color: var(--borde); background: var(--superficie-suave); }
+.paso-mcp-acciones { display: flex; gap: 2px; margin-left: auto; }
+.paso-mcp .frase { margin: 0; line-height: 2.4; }
+.paso-mcp select, .paso-mcp input:not(.paso-mcp-titulo) { font: inherit; padding: 5px 8px; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); max-width: 100%; }
+.paso-mcp .entrada-corta { width: 110px; }
+.tabla-mcp { max-width: 560px; }
+.tabla-mcp input { width: 120px; }
+.tabla-mcp td.num input { text-align: right; }
+.tabla-mcp th.num { text-align: right; }
+
+@media (max-width: 640px) {
+  .paso-mcp-acciones { margin-left: 0; }
+  .mcp-acciones-fila { white-space: normal; text-align: left; }
+}
+
+/* Piezas que el cotizador normal define en su propia hoja (cotizador.css); aquí, acotadas a esta pantalla. */
+.mcp-encabezado { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.mcp-encabezado p { margin: 2px 0 0; }
+.mcp-acciones-encabezado { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pagina-mcp .pestanas { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--borde); align-items: center; }
+.pagina-mcp .pestana { border: 0; border-bottom: 3px solid transparent; background: transparent; padding: 8px 14px; font: inherit; cursor: pointer; color: var(--texto-suave); }
+.pagina-mcp .pestana:hover { color: var(--azul); }
+.pagina-mcp .pestana.activa { border-bottom-color: var(--azul); color: var(--azul-oscuro); font-weight: 600; }
+.pagina-mcp .tabla-simple-envoltura { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-sm); overflow-x: auto; }
+.pagina-mcp .tabla-simple { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.pagina-mcp .tabla-simple th { background: var(--superficie-suave); text-align: left; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); padding: 10px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.pagina-mcp .tabla-simple td { padding: 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+.pagina-mcp .tabla-simple tbody tr:last-child td { border-bottom: 0; }
+.pagina-mcp .acciones-paso { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.pagina-mcp .acciones-paso .empuja { margin-left: auto; }
+.pagina-mcp .resumen-prima { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pagina-mcp .resumen-prima div { padding: 10px 12px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-sm); }
+.pagina-mcp .resumen-prima dt { font-size: .8rem; color: var(--texto-suave); }
+.pagina-mcp .resumen-prima dd { margin: 0; font-weight: 600; }
+.pagina-mcp .resumen-prima .total { background: var(--degradado-texto); border-color: transparent; color: #fff; }
+.pagina-mcp .resumen-prima .total dt { color: rgba(255, 255, 255, .85); }
+.pagina-mcp .resumen-prima .total dd { font-size: 1.2rem; color: #fff; }
+.paso-mcp .nota-paso { margin: .25rem 0 0; font-size: .85rem; }
